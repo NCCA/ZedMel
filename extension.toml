@@ -10,6 +10,6 @@ repository = "https://github.com/NCCA/ZedMel"
 # rev must be a commit that contains tree-sitter-mel/, so bump it after
 # changing the grammar. For a release swap repository for the GitHub URL.
 [grammars.mel]
-repository = "file:///Volumes/teaching/Code/ZedMel"
+repository = "https://github.com/NCCA/ZedMel"
 rev = "d665a55865f5271728428b9fea35a03bad1b5740"
 path = "tree-sitter-mel"
