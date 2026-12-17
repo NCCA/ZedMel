@@ -1,0 +1,30 @@
+// MEL example file
+// This is a comment
+int $x = 5;
+float $y = 3.14;
+string $name = "test";
+vector $v = <<1.0, 2.0, 3.0>>;
+
+// Assignment
+$x = 10;
+$x += 5;
+
+// If statement
+if ($x > 5) {
+  print("x is greater than 5");
+} else {
+  print("x is less than or equal to 5");
+}
+
+// For loop
+for ($i = 0; $i < 10; $i++) {
+  print($i);
+}
+
+// While loop
+while ($x > 0) {
+  $x -= 1;
+}
+
+// Function call
+move -x 5 -y 10 $object;
