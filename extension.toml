@@ -12,6 +12,6 @@ file_extensions = ["mel"]
 grammar = "mel"
 
 [grammars.mel]
-path = "grammars/mel"
-repository = "file:///Volumes/teaching/Code/ZedMel/tree-sitter-mel"
+#path = "grammars/mel"
+repository = "https://github.com/NCCA/ZedMel"
 commit = "main"
