@@ -11,5 +11,5 @@ repository = "https://github.com/NCCA/ZedMel"
 # changing the grammar. For a release swap repository for the GitHub URL.
 [grammars.mel]
 repository = "file:///Volumes/teaching/Code/ZedMel"
-rev = "5fe273acf97202f1bc01df903f1c2eee3bbd74a8"
+rev = "d665a55865f5271728428b9fea35a03bad1b5740"
 path = "tree-sitter-mel"
