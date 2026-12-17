@@ -1,52 +1,72 @@
 ; Highlight queries for MEL.
 ; Every node name here must exist in tree-sitter-mel/src/node-types.json,
-; one bad name and Zed drops the whole file. Check with tree-sitter query.
+; one bad name and Zed drops the whole file. tree-sitter test checks them.
 
 (comment) @comment
 
-; Keywords and types
 [
   "if"
   "else"
   "for"
+  "in"
   "while"
+  "do"
+  "switch"
+  "case"
+  "default"
+  "break"
+  "continue"
+  "return"
 ] @keyword
 
-(type_specifier) @type.builtin
+[
+  "proc"
+  "global"
+] @keyword
+
+(type) @type.builtin
 
 ; Literals
-(number_literal) @number
-(string_literal) @string
-(boolean_literal) @boolean
-(vector_literal) @constant
+(number) @number
+(string) @string
+(escape_sequence) @string.escape
+(boolean) @boolean
 
-; Variables, the $ is part of the reference so colour it as well
-(variable_reference) @variable
-(variable_declarator "$" @variable (identifier) @variable)
-(assignment_statement "$" @variable (identifier) @variable)
+; Variables
+(variable) @variable
+(parameter name: (variable) @variable.parameter)
+(member_expression property: (identifier) @property)
 
-; Commands and their flags, e.g. polySphere -r 2
-(function_call (identifier) @function)
-(argument "-" @property (identifier) @property)
+; Procs, function calls and commands
+(proc_definition name: (identifier) @function)
+(function_call function: (identifier) @function)
+(command name: (identifier) @function)
+
+; Command arguments, e.g. polySphere -r 2 -n ball
+(flag) @attribute
+(object_name) @string.special
 
 ; Operators
-(assignment_operator) @operator
-(unary_operator) @operator
-(binary_expression
-  [
-    "+" "-" "*" "/" "%"
-    "<" ">" "<=" ">=" "==" "!="
-    "&" "|" "&&" "||"
-  ] @operator)
+[
+  "=" "+=" "-=" "*=" "/="
+  "+" "-" "*" "/" "%" "^"
+  "<" ">" "<=" ">=" "==" "!="
+  "&&" "||" "!"
+  "++" "--"
+  "?" ":"
+] @operator
 
 ; Punctuation
 [
   "("
   ")"
+  "["
+  "]"
   "{"
   "}"
   "<<"
   ">>"
+  "`"
 ] @punctuation.bracket
 
 [

@@ -1,5 +1,7 @@
-((identifier) @reference
- (#not-eq? @reference "true")
- (#not-eq? @reference "false")
- (#not-eq? @reference "on")
- (#not-eq? @reference "off"))
+(proc_definition) @local.scope
+(block) @local.scope
+
+(parameter name: (variable) @local.definition)
+(variable_declarator name: (variable) @local.definition)
+
+(variable) @local.reference

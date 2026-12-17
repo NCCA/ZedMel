@@ -1,0 +1,146 @@
+==================
+Function calls
+==================
+
+print("hello");
+int $n = size ($list);
+$s = substitute("a", $s, "b");
+
+---
+
+(source_file
+  (expression_statement
+    (function_call
+      (identifier)
+      (string
+        (string_content))))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (function_call
+        (identifier)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (function_call
+        (identifier)
+        (string
+          (string_content))
+        (variable)
+        (string
+          (string_content))))))
+
+==================
+Operators and precedence
+==================
+
+$a = $b + $c * $d - -$e;
+$ok = !$x && ($y || $z) == true;
+$n += 1;
+$i++;
+--$j;
+$v = $a ^ $b;
+$r = $t > 0 ? $t : 0;
+
+---
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (binary_expression
+        (binary_expression
+          (variable)
+          (binary_expression
+            (variable)
+            (variable)))
+        (unary_expression
+          (variable)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (binary_expression
+        (unary_expression
+          (variable))
+        (binary_expression
+          (parenthesized_expression
+            (binary_expression
+              (variable)
+              (variable)))
+          (boolean)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (number)))
+  (expression_statement
+    (update_expression
+      (variable)))
+  (expression_statement
+    (update_expression
+      (variable)))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (binary_expression
+        (variable)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (ternary_expression
+        (binary_expression
+          (variable)
+          (number))
+        (variable)
+        (number)))))
+
+==================
+Subscripts members and casts
+==================
+
+$x = $list[$i + 1];
+$y = $m[0][1];
+$z = $v.x + $arr [0];
+$w = (float)$i / int($f);
+
+---
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (subscript_expression
+        (variable)
+        (binary_expression
+          (variable)
+          (number)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (subscript_expression
+        (subscript_expression
+          (variable)
+          (number))
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (binary_expression
+        (member_expression
+          (variable)
+          (identifier))
+        (subscript_expression
+          (variable)
+          (number)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (binary_expression
+        (cast_expression
+          (type)
+          (variable))
+        (cast_expression
+          (type)
+          (variable))))))

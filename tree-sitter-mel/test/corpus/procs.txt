@@ -1,0 +1,36 @@
+==================
+Proc definitions
+==================
+
+global proc string[] listThings(string $type, int $all[])
+{
+  return {};
+}
+
+proc doIt()
+{
+  return;
+}
+
+---
+
+(source_file
+  (proc_definition
+    (return_type
+      (type))
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (variable))
+      (parameter
+        (type)
+        (variable)))
+    (block
+      (return_statement
+        (array_literal))))
+  (proc_definition
+    (identifier)
+    (parameter_list)
+    (block
+      (return_statement))))

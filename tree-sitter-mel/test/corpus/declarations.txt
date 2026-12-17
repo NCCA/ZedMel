@@ -1,0 +1,96 @@
+==================
+Variable declarations
+==================
+
+int $i;
+float $f = 1.5, $g = -0.04;
+string $s = "hello \"world\"\n";
+vector $v = <<1.0, 2.0, 3.0>>;
+matrix $m[2][2] = <<1, 2; 3, 4>>;
+global string $gNames[];
+string $list[] = {"a", "b"};
+
+---
+
+(source_file
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (number))
+    (variable_declarator
+      (variable)
+      (unary_expression
+        (number))))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (escape_sequence))))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (vector_literal
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (array_size
+        (number))
+      (array_size
+        (number))
+      (vector_literal
+        (number)
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (array_size)))
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (array_size)
+      (array_literal
+        (string
+          (string_content))
+        (string
+          (string_content))))))
+
+==================
+Number formats
+==================
+
+$a = 0x1F + 1e8 + .5 + 2. + 3.25e-2;
+
+---
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (number)
+              (number))
+            (number))
+          (number))
+        (number)))))

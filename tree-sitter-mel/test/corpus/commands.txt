@@ -1,0 +1,112 @@
+==================
+Command with flags and object names
+==================
+
+polySphere -r 2 -n ball;
+select -all;
+setAttr pSphere1.translateX -5;
+setParent ..;
+move -xyz $x $y 0 |group1|ball;
+optionVar - q someVar;
+
+---
+
+(source_file
+  (command_statement
+    (command
+      (identifier)
+      (flag)
+      (number)
+      (flag)
+      (object_name)))
+  (command_statement
+    (command
+      (identifier)
+      (flag)))
+  (command_statement
+    (command
+      (identifier)
+      (object_name)
+      (negative_number
+        (number))))
+  (command_statement
+    (command
+      (identifier)
+      (object_name)))
+  (command_statement
+    (command
+      (identifier)
+      (flag)
+      (variable)
+      (variable)
+      (number)
+      (object_name)))
+  (command_statement
+    (command
+      (identifier)
+      (flag
+        (flag_name))
+      (object_name))))
+
+==================
+Command substitution
+==================
+
+string $sel[] = `ls -sl -type transform`;
+if (`about -nt`) print "windows";
+
+---
+
+(source_file
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)
+      (array_size)
+      (command_substitution
+        (command
+          (identifier)
+          (flag)
+          (flag)
+          (object_name)))))
+  (if_statement
+    (parenthesized_expression
+      (command_substitution
+        (command
+          (identifier)
+          (flag))))
+    (command_statement
+      (command
+        (identifier)
+        (string
+          (string_content))))))
+
+==================
+Command with bracketed arguments
+==================
+
+setAttr ($node + ".tx") 5;
+text -label (uiRes("m_key")) myText;
+
+---
+
+(source_file
+  (command_statement
+    (command
+      (identifier)
+      (parenthesized_expression
+        (binary_expression
+          (variable)
+          (string
+            (string_content))))
+      (number)))
+  (command_statement
+    (command
+      (identifier)
+      (flag)
+      (parenthesized_expression
+        (function_call
+          (identifier)
+          (string
+            (string_content))))
+      (object_name))))

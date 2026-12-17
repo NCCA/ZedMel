@@ -1,8 +1,8 @@
+(proc_definition
+  name: (identifier) @name) @definition.function
+
 (function_call
-  (identifier) @definition.function)
+  function: (identifier) @name) @reference.call
 
-(variable_declarator
-  (identifier) @definition.variable)
-
-(assignment_statement
-  (identifier) @definition.variable)
+(command
+  name: (identifier) @name) @reference.call

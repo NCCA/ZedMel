@@ -1,0 +1,144 @@
+==================
+If else
+==================
+
+if ($a > 0)
+  $b = 1;
+else if ($a < 0) {
+  $b = -1;
+} else
+  $b = 0;
+
+---
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (number)))
+    (expression_statement
+      (assignment_expression
+        (variable)
+        (number)))
+    (if_statement
+      (parenthesized_expression
+        (binary_expression
+          (variable)
+          (number)))
+      (block
+        (expression_statement
+          (assignment_expression
+            (variable)
+            (unary_expression
+              (number)))))
+      (expression_statement
+        (assignment_expression
+          (variable)
+          (number))))))
+
+==================
+Loops
+==================
+
+for ($i = 0; $i < 10; ++$i) {
+  continue;
+}
+for ($item in $items)
+  print $item;
+while ($x) break;
+do {
+  $x--;
+} while ($x > 0);
+
+---
+
+(source_file
+  (for_statement
+    (assignment_expression
+      (variable)
+      (number))
+    (binary_expression
+      (variable)
+      (number))
+    (update_expression
+      (variable))
+    (block
+      (continue_statement)))
+  (for_in_statement
+    (variable)
+    (variable)
+    (command_statement
+      (command
+        (identifier)
+        (variable))))
+  (while_statement
+    (parenthesized_expression
+      (variable))
+    (break_statement))
+  (do_while_statement
+    (block
+      (expression_statement
+        (update_expression
+          (variable))))
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (number)))))
+
+==================
+Switch
+==================
+
+switch ($mode) {
+  case 0x1:
+    print "one";
+    break;
+  case "two":
+  default:
+    print "other";
+}
+
+---
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (switch_case
+      (number)
+      (command_statement
+        (command
+          (identifier)
+          (string
+            (string_content))))
+      (break_statement))
+    (switch_case
+      (string
+        (string_content)))
+    (switch_case
+      (command_statement
+        (command
+          (identifier)
+          (string
+            (string_content)))))))
+
+==================
+Comments
+==================
+
+// line comment
+/* block
+   comment */
+int $a; // trailing
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (variable_declaration
+    (type)
+    (variable_declarator
+      (variable)))
+  (comment))
