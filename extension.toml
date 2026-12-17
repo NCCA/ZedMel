@@ -4,14 +4,12 @@ version = "0.1.0"
 schema_version = 1
 authors = ["Jon Macey"]
 description = "Syntax highlighting for Maya Embedded Language"
-
-[[language]]
-name = "MEL"
-language_id = "mel"
-file_extensions = ["mel"]
-grammar = "mel"
-
-[grammars.mel]
-#path = "grammars/mel"
 repository = "https://github.com/NCCA/ZedMel"
-commit = "main"
+
+# Zed checks out rev from repository, then builds the grammar found in path.
+# rev must be a commit that contains tree-sitter-mel/, so bump it after
+# changing the grammar. For a release swap repository for the GitHub URL.
+[grammars.mel]
+repository = "file:///Volumes/teaching/Code/ZedMel"
+rev = "5fe273acf97202f1bc01df903f1c2eee3bbd74a8"
+path = "tree-sitter-mel"
